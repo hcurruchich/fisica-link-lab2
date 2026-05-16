@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Leyes de Newton: 2da y 3ra Ley | Simulaciones Interactivas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Evita selección molesta en animaciones */
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a1a2f 0%, #0c2a3e 100%);
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        /* Contenedor principal tipo tarjeta futurista */
+        .newton-card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #FFE6C7, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #c0e0ff;
+            margin-top: 0.3rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #ffb34780;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 0.3rem;
+        }
+
+        /* Layout principal */
+        .grid-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .problem-area {
+            flex: 1.2;
+            min-width: 280px;
+            background: rgba(10, 20, 35, 0.7);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .animation-area {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 2rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .enunciado {
+            background: #0b1b2b;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            border-left: 6px solid #ffb347;
+            margin-bottom: 1.5rem;
+            color: #f0f9ff;
+        }
+
+        .enunciado p {
+            font-size: 1.05rem;
+            line-height: 1.45;
+            margin-bottom: 1rem;
+        }
+
+        .question-badge {
+            background: #ffb34722;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .result-box {
+            background: #07121e;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1.2rem 0;
+            text-align: center;
+            box-shadow: inset 0 1px 3px #00000055, 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .valor {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffcc77;
+            font-family: monospace;
+            word-break: break-word;
+        }
+
+        button {
+            background: linear-gradient(95deg, #ff9a3c, #ff6b1f);
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            font-family: inherit;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            box-shadow: 0 5px 12px #ff6b1f60;
+        }
+
+        button:hover {
+            transform: scale(0.97);
+            box-shadow: 0 2px 6px #ff9a3c;
+        }
+
+        canvas {
+            background: radial-gradient(circle at 30% 20%, #1e3c4a, #0a1820);
+            border-radius: 2rem;
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            box-shadow: 0 12px 28px black;
+            border: 2px solid #ffc28560;
+        }
+
+        .ley-label {
+            font-size: 0.8rem;
+            background: #00000066;
+            padding: 4px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .explicacion {
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 12px;
+            color: #bbddff;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #88aacc;
+        }
+
+        @media (max-width: 780px) {
+            .newton-card {
+                padding: 1rem;
+            }
+            .valor {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="newton-card">
+    <h1>⚡ LEYES DE NEWTON ⚡</h1>
+    <div style="text-align: center;"><span class="sub">2da Ley (F = m·a) | 3ra Ley (Acción-Reacción)</span></div>
+
+    <div class="grid-main">
+        <!-- Panel izquierdo: Problema y cálculos -->
+        <div class="problem-area">
+            <div class="enunciado" id="enunciadoContainer">
+                <!-- Aquí se renderiza el problema aleatorio -->
+                <p id="problemText">Cargando enunciado...</p>
+                <div class="question-badge" id="questionText">Pregunta: calculando...</div>
+            </div>
+            <div class="result-box">
+                <div style="font-size:0.9rem; opacity:0.9;">📐 RESULTADO(S)</div>
+                <div id="resultDisplay" class="valor">—</div>
+                <div id="extraInfo" style="font-size:0.85rem; margin-top:8px;"></div>
+            </div>
+            <button id="solveBtn">🔁 RESOLVER / NUEVO PROBLEMA</button>
+            <div class="explicacion">
+                💡 Presiona el botón para generar otro problema aleatorio (2da o 3ra ley)<br>
+                ✨ La animación representa visualmente la situación física.
+            </div>
+        </div>
+
+        <!-- Panel derecho: Animación personalizada según el problema -->
+        <div class="animation-area">
+            <canvas id="physicsCanvas" width="450" height="300" style="width:100%; height:auto; max-width:450px; aspect-ratio:450/300"></canvas>
+            <div class="ley-label" id="leyTypeLabel">Ley de Newton</div>
+            <div id="animDescription" style="font-size:0.8rem; margin-top:6px; text-align:center;">Animación dinámica</div>
+        </div>
+    </div>
+    <footer>🌀 Problemas creativos: péndulos, patinadores, resorte, saltador, baloncesto, etc. Sin carros, cajas ni aviones.</footer>
+</div>
+
+<script>
+    (function(){
+        // ---------- DEFINICIÓN DE PROBLEMAS ALEATORIOS (sin carros, cajas, aviones) ----------
+        // Cada problema contiene: tipoLey (2da o 3ra), enunciado, pregunta, funcionCalculo(datos) -> {resultado, extra, animParams}
+        // Además animParams personalizan la animación (tipo, fuerzas, colores, etc)
+        
+        const problemasDB = [
+            {   // 2da Ley: Un saltador de trampolín (persona)
+                tipo: "segunda",
+                nombreMostrar: "2da Ley - Aceleración del saltador",
+                enunciado: "Un clavadista de 68 kg se impulsa desde un trampolín. Durante la fase de estiramiento, la fuerza neta hacia arriba ejercida por la tabla es de 890 N. Despreciando resistencia del aire.",
+                pregunta: "¿Cuál es la aceleración inicial del clavadista hacia arriba? (magnitud en m/s²)",
+                calcular: (datos) => {
+                    let masa = 68, fuerza = 890;
+                    let aceleracion = fuerza / masa;
+                    return {
+                        resultado: `${aceleracion.toFixed(2)} m/s²`,
+                        extra: `F = m·a → a = ${fuerza} N / ${masa} kg = ${aceleracion.toFixed(2)} m/s² hacia arriba.`,
+                        animParams: { tipo: "saltador", fuerzaVal: fuerza, masaVal: masa, fuerzaDir: "arriba" }
+                    };
+                }
+            },
+            {   // 3ra Ley: Patinadores artísticos (pareja)
+                tipo: "tercera",
+                nombreMostrar: "3ra Ley - Acción-Reacción en pareja",
+                enunciado: "Dos patinadores sobre hielo, Ana (52 kg) y Luis (78 kg), se empujan mutuamente. Ana ejerce una fuerza de 240 N sobre Luis. No hay rozamiento significativo.",
+                pregunta: "¿Qué fuerza ejerce Luis sobre Ana? Y calcule la aceleración de cada uno (módulos).",
+                calcular: (datos) => {
+                    let fuerzaAna = 240; // sobre Luis
+                    let fuerzaLuisSobreAna = 240; // tercera ley misma magnitud
+                    let mAna = 52, mLuis = 78;
+                    let aAna = fuerzaLuisSobreAna / mAna;
+                    let aLuis = fuerzaAna / mLuis;
+                    return {
+                        resultado: `Luis ejerce ${fuerzaLuisSobreAna} N sobre Ana. | a_Ana = ${aAna.toFixed(2)} m/s², a_Luis = ${aLuis.toFixed(2)} m/s²`,
+                        extra: `3ra Ley: |F_AB| = |F_BA| = ${fuerzaLuisSobreAna} N. Aceleraciones por 2da Ley: a_Ana = F/m_Ana = ${aAna.toFixed(2)} m/s²; a_Luis = ${aLuis.toFixed(2)} m/s².`,
+                        animParams: { tipo: "patinadores", fuerzaVal: fuerzaAna, masa1: mAna, masa2: mLuis }
+                    };
+                }
+            },
+            {   // 2da Ley: Lanzamiento de balón de básquet (fuerza variable impulso)
+                tipo: "segunda",
+                nombreMostrar: "2da Ley - Lanzamiento de balón",
+                enunciado: "Un jugador de baloncesto lanza una pelota de 0.62 kg aplicando una fuerza media de 85 N durante el impulso (contacto breve).",
+                pregunta: "Determine la aceleración media que experimenta el balón durante el lanzamiento.",
+                calcular: (datos) => {
+                    let masa = 0.62, fuerza = 85;
+                    let a = fuerza / masa;
+                    return {
+                        resultado: `${a.toFixed(2)} m/s²`,
+                        extra: `Segunda Ley: a = F/m = ${fuerza} N / ${masa} kg = ${a.toFixed(2)} m/s².`,
+                        animParams: { tipo: "balon", fuerzaVal: fuerza, masaVal: masa }
+                    };
+                }
+            },
+            {   // 3ra Ley: Resorte y mano (interacción elástica)
+                tipo: "tercera",
+                nombreMostrar: "3ra Ley - Compresión de resorte",
+                enunciado: "Un resorte está comprimido contra la palma de la mano. La mano ejerce una fuerza de 120 N hacia la izquierda sobre el resorte.",
+                pregunta: "¿Qué magnitud y dirección tiene la fuerza que el resorte ejerce sobre la mano?",
+                calcular: (datos) => {
+                    let fuerzaMano = 120;
+                    return {
+                        resultado: `El resorte ejerce ${fuerzaMano} N hacia la DERECHA sobre la mano.`,
+                        extra: `Tercera ley: acción y reacción son iguales en magnitud y opuestas en dirección.`,
+                        animParams: { tipo: "resorte", fuerzaVal: fuerzaMano }
+                    };
+                }
+            },
+            {   // 2da Ley: Un péndulo simple (fuerza restauradora máximo)
+                tipo: "segunda",
+                nombreMostrar: "2da Ley - Péndulo (fuerza tangencial)",
+                enunciado: "Una esfera de 2.3 kg cuelga de una cuerda. En el punto más bajo de su oscilación, la tensión supera el peso y la fuerza neta hacia arriba es de 8.5 N.",
+                pregunta: "¿Cuál es la aceleración instantánea de la esfera en ese punto? (magnitud y dirección)",
+                calcular: (datos) => {
+                    let masa = 2.3, fuerzaNeta = 8.5; // hacia arriba
+                    let a = fuerzaNeta / masa;
+                    return {
+                        resultado: `${a.toFixed(2)} m/s² hacia arriba (centrípeta vertical)`,
+                        extra: `F_neta = m·a ⇒ a = ${fuerzaNeta} N / ${masa} kg = ${a.toFixed(2)} m/s² (hacia el centro de la trayectoria).`,
+                        animParams: { tipo: "pendulo", fuerzaVal: fuerzaNeta, masaVal: masa }
+                    };
+                }
+            },
+            {   // 3ra Ley: Un nadador impulsándose en pared
+                tipo: "tercera",
+                nombreMostrar: "3ra Ley - Nadador y pared",
+                enunciado: "Un nadador de 75 kg se apoya contra la pared de la piscina y empuja hacia atrás con una fuerza de 320 N contra la pared.",
+                pregunta: "¿Qué fuerza ejerce la pared sobre el nadador? ¿Qué aceleración adquiere el nadador?",
+                calcular: (datos) => {
+                    let fNadador = 320;
+                    let fPared = 320;
+                    let masa = 75;
+                    let aNadador = fPared / masa;
+                    return {
+                        resultado: `Pared ejerce ${fPared} N hacia adelante. Aceleración = ${aNadador.toFixed(2)} m/s²`,
+                        extra: `Por 3ra Ley: F_pared = F_nadador = ${fPared} N. Luego a = F/m = ${aNadador.toFixed(2)} m/s².`,
+                        animParams: { tipo: "nadador", fuerzaVal: fPared, masaVal: masa }
+                    };
+                }
+            }
+        ];
+
+        // variables globales
+        let currentProblem = null;
+        let currentAnimParams = null;
+        let animationFrameId = null;
+        let canvas = document.getElementById('physicsCanvas');
+        let ctx = canvas.getContext('2d');
+        
+        // elementos DOM
+        const problemTextEl = document.getElementById('problemText');
+        const questionTextEl = document.getElementById('questionText');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const extraInfoSpan = document.getElementById('extraInfo');
+        const leyTypeLabel = document.getElementById('leyTypeLabel');
+        const animDescriptionDiv = document.getElementById('animDescription');
+        const solveBtn = document.getElementById('solveBtn');
+        
+        // función para obtener problema aleatorio (y evitar repeticiones muy seguidas opcional)
+        let lastIndex = -1;
+        function getRandomProblem() {
+            let newIndex = Math.floor(Math.random() * problemasDB.length);
+            // evitar mismo seguido si hay mas de 1
+            if(problemasDB.length > 1 && newIndex === lastIndex) {
+                newIndex = (newIndex + 1) % problemasDB.length;
+            }
+            lastIndex = newIndex;
+            return { ...problemasDB[newIndex] }; // copia simple
+        }
+        
+        // Resolver y actualizar UI + animación
+        function loadAndSolveProblem() {
+            // obtener problema nuevo
+            const problem = getRandomProblem();
+            currentProblem = problem;
+            
+            // actualizar texto enunciado y pregunta
+            problemTextEl.innerText = `📖 ${problem.enunciado}`;
+            questionTextEl.innerText = `❓ ${problem.pregunta}`;
+            
+            // ejecutar cálculo
+            const datosMock = {}; // algunos necesitarían datos externos, pero nuestras funciones usan valores internos.
+            const resultadoObj = problem.calcular(datosMock);
+            resultDisplay.innerText = resultadoObj.resultado;
+            extraInfoSpan.innerText = resultadoObj.extra;
+            
+            // Guardar parámetros de animación
+            currentAnimParams = resultadoObj.animParams || { tipo: "default" };
+            
+            // actualizar etiqueta ley
+            if(problem.tipo === "segunda") {
+                leyTypeLabel.innerHTML = "⚡ 2da Ley de Newton | F = m·a";
+                leyTypeLabel.style.background = "#ffb34733";
+            } else {
+                leyTypeLabel.innerHTML = "🔄 3ra Ley de Newton | Acción = Reacción";
+                leyTypeLabel.style.background = "#3f87ce55";
+            }
+            
+            // Detener animación anterior y arrancar nueva
+            if(animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            startAnimation(currentAnimParams, problem.tipo);
+        }
+        
+        // ------ SISTEMA DE ANIMACIONES DINÁMICAS (Canvas) basado en el problema ------
+        function startAnimation(params, leyTipo) {
+            // parámetros por defecto
+            let time = 0;
+            let amplitude = 1;
+            const centerY = canvas.height / 2;
+            const centerX = canvas.width / 2;
+            
+            // descripción texto animación
+            let animText = "";
+            
+            // diferentes rutinas según tipo
+            function drawFrame(timestamp) {
+                if (!canvas.isConnected) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // estilo base
+                ctx.shadowBlur = 0;
+                // dibujar fondo con gradiente
+                let grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, '#102b36');
+                grad.addColorStop(1, '#04121c');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // dibujar elementos decorativos (estrellas)
+                ctx.fillStyle = "#fff9e0";
+                for(let i=0;i<60;i++) {
+                    if(i%2 ===0) continue;
+                    ctx.beginPath();
+                    ctx.arc( (i*23)%canvas.width, (i*13)%canvas.height, 1.2, 0, Math.PI*2);
+                    ctx.fill();
+                }
+                
+                // --- ANIMACIONES PERSONALIZADAS según tipo del problema ---
+                if (params.tipo === "saltador") {
+                    // persona saltando (fuerza hacia arriba)
+                    let offsetY = Math.sin(time * 8) * 12 + Math.abs(Math.sin(time * 16)) * 5;
+                    let yPos = centerY + 20 - offsetY;
+                    // dibujar persona estilo stick
+                    ctx.save();
+                    ctx.shadowBlur = 6;
+                    ctx.fillStyle = "#FFD966";
+                    ctx.beginPath();
+                    ctx.arc(centerX, yPos-15, 14, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "#FFB347";
+                    ctx.fillRect(centerX-8, yPos-5, 16, 28);
+                    ctx.fillStyle = "white";
+                    ctx.beginPath();
+                    ctx.arc(centerX-5, yPos-19, 3, 0, Math.PI*2);
+                    ctx.arc(centerX+5, yPos-19, 3, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "#222";
+                    ctx.beginPath();
+                    ctx.arc(centerX-5, yPos-19, 1.2, 0, Math.PI*2);
+                    ctx.arc(centerX+5, yPos-19, 1.2, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(centerX, yPos-11, 4, 0, Math.PI);
+                    ctx.fill();
+                    // flecha fuerza
+                    ctx.beginPath();
+                    ctx.moveTo(centerX+25, yPos-18);
+                    ctx.lineTo(centerX+40, yPos-30);
+                    ctx.lineTo(centerX+35, yPos-22);
+                    ctx.fillStyle = "#ffaa44";
+                    ctx.fill();
+                    ctx.fillStyle = "white";
+                    ctx.font = "bold 12px monospace";
+                    ctx.fillText("F = "+ (params.fuerzaVal||890)+" N", centerX+15, yPos-32);
+                    ctx.restore();
+                    animText = "🚀 Aceleración ascendente: Fuerza neta arriba";
+                }
+                else if (params.tipo === "patinadores") {
+                    // Dos figuras que se separan/empujan
+                    let shift = Math.sin(time * 3) * 12;
+                    let leftX = centerX - 50 - shift;
+                    let rightX = centerX + 50 + shift;
+                    ctx.fillStyle = "#6ab0de";
+                    ctx.beginPath();
+                    ctx.ellipse(leftX, centerY-5, 14, 18, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "#e6945c";
+                    ctx.beginPath();
+                    ctx.ellipse(rightX, centerY-5, 16, 20, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "white";
+                    ctx.font = "bold 10px sans-serif";
+                    ctx.fillText("Ana", leftX-12, centerY-12);
+                    ctx.fillText("Luis", rightX-12, centerY-12);
+                    // flechas acción-reacción
+                    ctx.beginPath();
+                    ctx.moveTo(leftX+12, centerY-6);
+                    ctx.lineTo(rightX-12, centerY-6);
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = "#ff8888";
+                    ctx.stroke();
+                    ctx.fillStyle = "#ff8888";
+                    ctx.fillText("F = "+ (params.fuerzaVal||240)+" N", centerX-30, centerY-20);
+                    animText = "👥 3ra Ley: fuerzas iguales y opuestas → aceleraciones distintas por masas";
+                }
+                else if (params.tipo === "balon") {
+                    // Balón que vibra con aceleración
+                    let bounce = Math.abs(Math.sin(time * 12)) * 8;
+                    let balonY = centerY + 10 - bounce;
+                    ctx.shadowBlur = 10;
+                    ctx.fillStyle = "#E67E22";
+                    ctx.beginPath();
+                    ctx.arc(centerX, balonY, 20, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "#2C3E50";
+                    ctx.font = "bold 14px monospace";
+                    ctx.fillText("⚡ a = "+ ((params.fuerzaVal/params.masaVal)||85/0.62).toFixed(1)+" m/s²", centerX-40, balonY-22);
+                    animText = "🏀 Balón acelerado por fuerza de lanzamiento (2da Ley)";
+                }
+                else if (params.tipo === "resorte") {
+                    // resorte que vibra comprimiéndose y estirándose
+                    let compress = 0.5 + Math.sin(time * 12) * 0.3;
+                    let x1 = centerX-50;
+                    let x2 = centerX+50;
+                    let yBase = centerY;
+                    ctx.beginPath();
+                    ctx.moveTo(x1, yBase);
+                    for(let i=0; i<=20; i++) {
+                        let t = i/20;
+                        let x = x1 + t*(x2-x1);
+                        let y = yBase + Math.sin(t * Math.PI * 8 + time*18) * 7 * compress;
+                        if(i===0) ctx.moveTo(x,y);
+                        else ctx.lineTo(x,y);
+                    }
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = "#bdc3c7";
+                    ctx.stroke();
+                    ctx.fillStyle = "#E67E22";
+                    ctx.fillText("🔁 Reacción: F = "+ (params.fuerzaVal||120)+" N", centerX-50, centerY-20);
+                    animText = "🔄 Compresión: Mano y resorte (3ra Ley) fuerzas iguales";
+                }
+                else if (params.tipo === "pendulo") {
+                    let angle = Math.sin(time * 4) * 0.7;
+                    let len = 80;
+                    let pivotX = centerX;
+                    let pivotY = centerY-50;
+                    let bobX = pivotX + Math.sin(angle) * len;
+                    let bobY = pivotY + Math.cos(angle) * len;
+                    ctx.beginPath();
+                    ctx.moveTo(pivotX, pivotY);
+                    ctx.lineTo(bobX, bobY);
+                    ctx.strokeStyle = "#ddd";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.fillStyle = "#F4D03F";
+                    ctx.beginPath();
+                    ctx.arc(bobX, bobY, 16, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "white";
+                    ctx.fillText("a = "+ ((params.fuerzaVal/params.masaVal)||3.7).toFixed(1)+" m/s²", bobX-25, bobY-18);
+                    animText = "⏳ Péndulo: Fuerza neta restauradora genera aceleración (2da Ley)";
+                }
+                else if (params.tipo === "nadador") {
+                    let waveX = Math.sin(time * 5) * 12;
+                    let nadX = centerX + waveX;
+                    ctx.fillStyle = "#3498db";
+                    ctx.beginPath();
+                    ctx.ellipse(nadX, centerY-5, 15, 20, 0, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = "white";
+                    ctx.fillText("🏊‍♂️ F_pared = "+(params.fuerzaVal||320)+" N", nadX-30, centerY-25);
+                    ctx.fillStyle = "#f1c40f";
+                    ctx.fillText("→ Aceleración "+ ((params.fuerzaVal/params.masaVal)||4.27).toFixed(1)+" m/s²", nadX-35, centerY+15);
+                    animText = "💪 3ra Ley: Pared empuja al nadador con igual fuerza";
+                }
+                else {
+                    // fallback genérico
+                    ctx.fillStyle = "#b0bec5";
+                    ctx.font = "italic 14px sans-serif";
+                    ctx.fillText("✨ Animación representativa del problema", 30, 50);
+                    animText = "Dinámica según enunciado";
+                }
+                
+                // descripción de animación dinámica
+                if(animDescriptionDiv) animDescriptionDiv.innerText = animText;
+                
+                time += 0.035;
+                animationFrameId = requestAnimationFrame(drawFrame);
+            }
+            
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            animationFrameId = requestAnimationFrame(drawFrame);
+        }
+        
+        // Inicializar tamaños canvas con resolución fija y limpiar
+        function setCanvasSize() {
+            const container = canvas.parentElement;
+            const maxWidth = Math.min(450, container.clientWidth - 20);
+            canvas.width = 450;
+            canvas.height = 300;
+            canvas.style.width = `${maxWidth}px`;
+            canvas.style.height = "auto";
+        }
+        
+        window.addEventListener('resize', () => setCanvasSize());
+        setCanvasSize();
+        
+        // asignar evento al botón
+        solveBtn.addEventListener('click', () => {
+            loadAndSolveProblem();
+        });
+        
+        // Cargar primer problema al iniciar
+        loadAndSolveProblem();
+    })();
+</script>
+</body>
+</html>
